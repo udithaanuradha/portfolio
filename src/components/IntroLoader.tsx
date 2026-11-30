@@ -1,8 +1,20 @@
 "use client";
 
+import Image from "next/image";
+import { BookOpen, Code2, FolderOpen, GraduationCap, Mail, UserRound } from "lucide-react";
+import type { CSSProperties } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import styles from "./IntroLoader.module.css";
+
+const sections = [
+  { label: "About", description: "Background and focus", icon: UserRound },
+  { label: "Skills", description: "Tools and technologies", icon: Code2 },
+  { label: "Projects", description: "Builds and case studies", icon: FolderOpen },
+  { label: "Education", description: "Academic background", icon: GraduationCap },
+  { label: "Writing", description: "Articles and notes", icon: BookOpen },
+  { label: "Contact", description: "Email and social links", icon: Mail },
+];
 
 let introPlayed = false;
 
@@ -54,7 +66,29 @@ export default function IntroLoader() {
   return (
     <div ref={introRef} className={styles.intro} data-revealing={revealing} aria-hidden="true">
       <div className={styles.mark}>
-        <span className={styles.name}>{profile.name}</span>
+        <div className={styles.stage}>
+          <div className={styles.portrait}>
+            <Image
+              src={profile.photoUrl}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 17rem, 46vw"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+          <ul className={styles.cards}>
+            {sections.map(({ label, description, icon: Icon }, index) => (
+              <li key={label} className={styles.card} style={{ "--card-delay": `${150 + index * 85}ms` } as CSSProperties}>
+                <Icon size={18} className={styles.icon} />
+                <span>
+                  <strong>{label}</strong>
+                  <small>{description}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className={styles.loading}>
           <span className={styles.track}>
             <span className={styles.indicator} />

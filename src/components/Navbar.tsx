@@ -23,15 +23,15 @@ export default function Navbar() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 border-b border-border/80 bg-background/80 shadow-sm backdrop-blur"
+      className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur"
     >
-      <nav className="section-container flex items-center justify-between py-4">
-        <a href="#top" className="font-heading text-lg font-semibold">
+      <nav className="mx-auto flex min-h-16 max-w-[120rem] items-center justify-between gap-4 px-[clamp(1.5rem,2.35vw,3rem)] lg:min-h-[4.5rem] xl:min-h-[5.5rem]">
+        <a href="#top" className="font-heading text-xl font-semibold xl:text-2xl">
           {profile.name.split(" ")[0]}
           <span className="text-accent">.</span>
         </a>
 
-        <ul className="hidden gap-8 text-sm text-muted md:flex">
+        <ul className="hidden gap-5 text-sm text-muted md:flex lg:gap-8 xl:gap-10 xl:text-lg">
           {links.map((link) => (
             <li key={link.href}>
               <a href={link.href} className="transition-colors hover:text-foreground">
@@ -47,7 +47,7 @@ export default function Navbar() {
             href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent md:flex"
+            className="hidden items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold transition-colors hover:border-accent hover:text-accent md:flex xl:px-5 xl:text-lg"
           >
             <Download size={14} /> Resume
           </a>

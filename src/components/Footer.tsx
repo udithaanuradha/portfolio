@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { profile } from "@/data/portfolio";
+import { gmailComposeUrl, profile } from "@/data/portfolio";
 
 export default function Footer() {
   return (
@@ -14,7 +14,7 @@ export default function Footer() {
           <a href={profile.socials.linkedin} aria-label="LinkedIn" className="hover:text-foreground">
             <FaLinkedin size={18} />
           </a>
-          <a href={`mailto:${profile.email}`} aria-label="Email" className="hover:text-foreground">
+          <a href={gmailComposeUrl} target="_blank" rel="noopener noreferrer" aria-label="Compose email in Gmail (opens in a new tab)" className="hover:text-foreground">
             <Mail size={18} />
           </a>
         </div>

@@ -23,6 +23,8 @@ export const profile = {
   focus: "Software Engineering",
 };
 
+export const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;
+
 // Optional deep-dive content for a project. When present, the project card
 // links to /projects/[slug] instead of just showing as a plain card.
 export type CaseStudy = {

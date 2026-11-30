@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { profile } from "@/data/portfolio";
+import { gmailComposeUrl, profile } from "@/data/portfolio";
 import SectionHeading from "./SectionHeading";
 
 export default function Contact() {
@@ -36,7 +36,10 @@ export default function Contact() {
 
         <div className="flex flex-wrap gap-4">
           <a
-            href={`mailto:${profile.email}`}
+            href={gmailComposeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Email ${profile.email} in Gmail (opens in a new tab)`}
             className="flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md"
           >
             <Mail size={16} /> {profile.email}
