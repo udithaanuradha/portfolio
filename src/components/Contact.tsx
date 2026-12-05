@@ -6,6 +6,9 @@ import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { gmailComposeUrl, profile } from "@/data/portfolio";
 import SectionHeading from "./SectionHeading";
 
+const contactLinkClassName =
+  "flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-border px-4 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent sm:px-6";
+
 export default function Contact() {
   const internshipStart = new Intl.DateTimeFormat("en-US", {
     dateStyle: "long",
@@ -21,7 +24,7 @@ export default function Contact() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="rounded-xl border border-border bg-card p-8 shadow-sm"
+        className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-8"
       >
         <p className="mb-6 max-w-lg text-muted">
           I&apos;m available for software engineering internships starting{" "}
@@ -40,19 +43,20 @@ export default function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Email ${profile.email} in Gmail (opens in a new tab)`}
-            className="flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md"
+            className={contactLinkClassName}
           >
-            <Mail size={16} /> {profile.email}
+            <Mail size={16} className="shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{profile.email}</span>
           </a>
           <a
             href={profile.socials.github}
-            className="flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+            className={contactLinkClassName}
           >
             <FaGithub size={16} /> GitHub
           </a>
           <a
             href={profile.socials.linkedin}
-            className="flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+            className={contactLinkClassName}
           >
             <FaLinkedin size={16} /> LinkedIn
           </a>
